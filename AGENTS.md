@@ -1,16 +1,30 @@
-# Repository Guidelines
+# Repository guidance
 
-## Project Structure & Module Organization
-Create a Python package namespace under `src/um_data_flow/` and mirror each data flow as its own subpackage (for example `src/um_data_flow/ingestion/` or `.../transforms/`). Shared helpers should stay in `src/um_data_flow/utils/` to keep imports predictable. Place reusable configuration schemas in `config/` and version small reference datasets or fixtures in `data/sample/`. Keep notebooks or exploratory analyses in `notebooks/` and export any diagrams into `docs/architecture/` so the main package stays lightweight.
+This checkout currently contains planning documents, not an implemented Python
+package. Start with the relevant README, `specs/`, or `docs/` entry. Do not create
+scaffolding or install tools just to satisfy a documentation task.
 
-## Build, Test, and Development Commands
-Use an isolated environment per machine: `python -m venv .venv && source .venv/bin/activate`. Install dependencies with `pip install -r requirements/dev.txt` once the dependency list is updated; prefer pinning versions for reproducibility. Run `pytest` from the repository root to execute the suite, and add `pytest -k <pattern>` for targeted checks. Format code with `black src tests` and lint with `ruff check src tests`; run both before opening a pull request.
+## Implementation conventions
 
-## Coding Style & Naming Conventions
-Follow PEP 8 with 4-space indentation and type hints on all public functions. Modules and packages should use `snake_case`, classes `PascalCase`, and constants `UPPER_SNAKE_CASE`. Keep function names verbs (`load_events`, `build_graph`) and ensure pipeline entrypoints end in `_flow` for quick discovery. Use `black` for formatting consistency and `ruff` to enforce import order, unused code rules, and docstring hygiene.
+When implementation is requested, use `src/um_data_flow/` with ingestion and
+transform subpackages; shared helpers belong in `utils/`. Put schemas in
+`config/`, small examples in `data/sample/`, exploratory work in `notebooks/`,
+and diagrams in `docs/architecture/`.
 
-## Testing Guidelines
-Tests belong in `tests/` with filenames that mirror the module under test (`tests/test_ingestion.py`). Use `pytest` fixtures for shared setup and place fixture data in `tests/fixtures/` so production datasets remain untouched. Aim for ≥85% branch coverage; add regression tests for every bug fix and document non-trivial scenarios in test docstrings. Group slow or integration tests with the `@pytest.mark.integration` marker so they can be skipped locally via `pytest -m "not integration"`.
+Use PEP 8, four spaces, public type hints, snake_case modules/functions,
+PascalCase classes, and uppercase constants. Name pipeline entrypoints `*_flow`.
+Keep Black and Ruff configuration authoritative when those tools are introduced.
 
-## Commit & Pull Request Guidelines
-Adopt Conventional Commits (`feat:`, `fix:`, `chore:`) and keep subject lines under 72 characters; include a short imperative summary and a focused body describing the change and validation steps. Reference GitHub issues with `Closes #<id>` when applicable. Pull requests should outline the motivation, screenshots or sample output for user-facing changes, and explicit test evidence (commands executed and results). Request review once checks pass and the branch is rebased onto the latest `main`.
+## Validation and publication
+
+For docs, verify changed links and factual commands. The proposed environment
+is `.venv` with `requirements/dev.txt`; run installation only once that manifest
+exists. For implemented code, use focused pytest tests, then applicable required
+checks; Black and `ruff check src tests` are the intended formatting/lint tools.
+Mirror modules under `tests/`, store fixtures in `tests/fixtures/`, mark integration
+cases, and target at least 85% branch coverage. Preserve production datasets.
+
+Use Conventional Commits with subjects under 72 characters. Keep PRs focused,
+reference issues, and report changes, validation, and material gaps. Update the
+owned branch from current `main` before review; preserve unrelated work. Stop
+once the requested result and applicable checks are complete.
